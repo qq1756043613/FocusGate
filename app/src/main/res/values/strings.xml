@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">念止 FocusGate</string>
+    <string name="accessibility_service_label">念止 · 应用时间门禁</string>
+    <string name="accessibility_service_description">用于检测受管应用打开时机、弹出目的与时长门禁，并在使用中或冷却期保护设置不被冲动关闭。纯本地运行，不联网、不收集任何隐私数据。</string>
+    <string name="device_admin_label">念止 · 防冲动卸载保护</string>
+    <string name="device_admin_description">激活后可防止在冷却期间一键卸载「念止」，不会获取密码或抹除数据权限。</string>
+    <string name="widget_label">念止 · 清醒状态</string>
+    <string name="widget_description">在桌面展示今日清醒星数、主动劝退次数与当前冷却/宵禁状态</string>
+</resources>
