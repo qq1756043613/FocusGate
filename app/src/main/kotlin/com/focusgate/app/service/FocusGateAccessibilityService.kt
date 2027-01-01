@@ -231,24 +231,43 @@ class FocusGateAccessibilityService : AccessibilityService() {
         }
 
         private val PROTECTED_SETTINGS_PACKAGES = setOf(
+            // AOSP & Google
             "com.android.settings",
             "com.android.packageinstaller",
             "com.google.android.packageinstaller",
+            // OPPO / OnePlus / Realme (ColorOS)
             "com.coloros.safecenter",
             "com.oplus.safecenter",
             "com.oplus.appdetail",
             "com.oplus.securitypermission",
+            // vivo / iQOO (OriginOS)
             "com.iqoo.secure",
             "com.vivo.permissionmanager",
-            "com.vivo.appfilter"
+            "com.vivo.appfilter",
+            // Xiaomi / Redmi (MIUI / HyperOS)
+            "com.miui.securitycenter",
+            "com.lbe.security.miui",
+            "com.miui.packageinstaller",
+            // Huawei & Honor (HarmonyOS 4 / EMUI / MagicOS)
+            "com.huawei.systemmanager",
+            "com.hihonor.systemmanager",
+            // Samsung (OneUI)
+            "com.samsung.android.lool",
+            "com.samsung.android.sm_cn",
+            "com.samsung.android.packageinstaller",
+            // Meizu (Flyme)
+            "com.meizu.safe"
         )
 
         private val DANGER_KEYWORDS = listOf(
             "强行停止",
             "强制停止",
+            "结束运行",
+            "停止运行",
             "强停",
             "卸载",
             "停用",
+            "禁用",
             "无障碍",
             "应用时间门禁",
             "设备管理",

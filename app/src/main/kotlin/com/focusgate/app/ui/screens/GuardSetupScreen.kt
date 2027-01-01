@@ -64,6 +64,7 @@ fun GuardSetupScreen(
     onUpdateCurfew: (CurfewConfig) -> Unit
 ) {
     val context = LocalContext.current
+    val brandGuide = remember { PermissionHelper.currentBrandGuide() }
     var showOemGuide by remember { mutableStateOf(!permissions.coreReady) }
 
     fun pickTime(initialMinute: Int, onPicked: (Int) -> Unit) {
@@ -331,7 +332,7 @@ fun GuardSetupScreen(
                             )
                             Spacer(Modifier.height(2.dp))
                             Text(
-                                text = "像李跳跳一样从多任务列表隐藏，后台静默守护且防随手划掉",
+                                text = "从多任务列表自动隐藏，后台静默守护且防随手划掉",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -380,7 +381,7 @@ fun GuardSetupScreen(
             }
         }
 
-        // Collapsible ColorOS / OriginOS concise guide
+        // Collapsible Brand-Adaptive OEM guide
         item {
             Surface(
                 color = MaterialTheme.colorScheme.surface,
@@ -398,7 +399,7 @@ fun GuardSetupScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "ColorOS / OriginOS 配置与桌面小组件",
+                            text = brandGuide.title,
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Medium
                         )
@@ -412,15 +413,12 @@ fun GuardSetupScreen(
                     if (showOemGuide) {
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            text = "1. 无障碍受限：应用信息 → 右上角 ⋮ → 允许受限设置。\n" +
-                                "2. 去掉侧边悬浮球：无障碍里只开主开关，关闭下方「快捷方式」。\n" +
-                                "3. 搜不到已装软件：应用信息 → 权限 → 允许「读取应用列表」。\n" +
-                                "4. 添加桌面小组件：桌面双指捏合 / 长按空白处 → 卡片/小组件 → 搜索「念止」。",
+                            text = brandGuide.tips,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                         Spacer(Modifier.height(8.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             TextButton(
                                 onClick = { PermissionHelper.openAppDetailsSettings(context) },
                                 contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
@@ -433,6 +431,14 @@ fun GuardSetupScreen(
                             ) {
                                 Text("自启动管理", style = MaterialTheme.typography.labelMedium)
                             }
+                            if (brandGuide.showMiuiPermButton) {
+                                TextButton(
+                                    onClick = { PermissionHelper.openOemPermissionEditor(context) },
+                                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                                ) {
+                                    Text("小米权限管理", style = MaterialTheme.typography.labelMedium)
+                                }
+                            }
                         }
                     }
                 }
@@ -442,7 +448,7 @@ fun GuardSetupScreen(
         // Quiet privacy caption
         item {
             Text(
-                text = "念止 v1.4.1 · 纯本地运行 · 零联网权限",
+                text = "念止 v1.4.2 · 纯本地运行 · 零联网权限",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                 textAlign = TextAlign.Center,

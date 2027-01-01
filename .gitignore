@@ -18,6 +18,7 @@ local.properties
 # Build artifacts & signing secrets (distribute APKs via GitHub Releases)
 *.apk
 *.aab
+*.mp4
 *.jks
 *.keystore
 keystore.properties
